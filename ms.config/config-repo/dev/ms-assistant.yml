@@ -1,0 +1,14 @@
+Authentication:
+  JWT:
+    Authority: http://ms.users.api:80
+Communication:
+  External:
+    AttendanceApiUrl: http://ms.attendances.api:80
+    EmployeeApiUrl: http://ms.employees.api:80
+Assistant:
+  MaxToolRounds: 5
+Anthropic:
+  Model: claude-opus-5-5
+  Effort: low
+  MaxTokens: 4096
+  TimeoutSeconds: 60

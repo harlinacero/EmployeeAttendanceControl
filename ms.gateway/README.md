@@ -62,8 +62,13 @@ A new or changed endpoint must be added to **both** routes files in the same ord
 - .NET `10.0` and ASP.NET Core.
 - Ocelot.
 - JWT Bearer for token validation.
+- `Steeltoe.Configuration.ConfigServer` reads configuration from the external config server at startup (`failFast=false`; falls back to local `appsettings.json` if unavailable).
 
 Package versions are managed centrally via `Directory.Packages.props` at the repository root (NuGet Central Package Management).
+
+### External config server
+
+`ms.gateway` registers as `ms-gateway` and reads non-secret settings (JWT authority) from `ms.config.server`. Ocelot routes (`ocelot.json`) remain local — they are not served from the config repo. See [`ms.config/README.md`](../ms.config/README.md).
 
 ## Tests
 

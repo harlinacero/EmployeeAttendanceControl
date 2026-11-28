@@ -1,0 +1,10 @@
+Authentication:
+  JWT:
+    Authority: http://ms.users.api:80
+ConnectionStrings:
+  MongoDB: mongodb://ms.mongo.attendances.db:27017
+  AttendanceDB: DbHistoricalAttendance
+  AttendanceCollection: Attendances
+Communication:
+  EventBus:
+    HostName: ms.rabbitmq.bus

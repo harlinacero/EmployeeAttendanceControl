@@ -1,0 +1,9 @@
+Authentication:
+  JWT:
+    Authority: http://ms.users.api:80
+Communication:
+  EventBus:
+    HostName: ms.rabbitmq.bus
+  External:
+    AttendanceApiUrl: http://ms.attendances.api:80
+    UsersApiUrl: http://ms.users.api:80

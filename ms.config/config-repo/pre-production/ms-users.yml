@@ -1,0 +1,13 @@
+# TODO: replace placeholder hostnames when migrating to external git repo
+DatabaseSettings:
+  Hostname: cassandra-preprod.internal
+  Port: "9042"
+  Keyspace: kusers
+Authentication:
+  JWT:
+    Issuer: ms.users
+    PrivateKeyPath: /keys/jwt-signing.pem
+    AccessTokenMinutes: 15
+  Session:
+    IdleDays: 7
+    AbsoluteDays: 30

@@ -1,0 +1,12 @@
+DatabaseSettings:
+  Hostname: ms.cassandra.db
+  Port: "9042"
+  Keyspace: kusers
+Authentication:
+  JWT:
+    Issuer: ms.users
+    PrivateKeyPath: /keys/jwt-signing.pem
+    AccessTokenMinutes: 15
+  Session:
+    IdleDays: 7
+    AbsoluteDays: 30

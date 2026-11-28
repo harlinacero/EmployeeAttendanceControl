@@ -112,9 +112,14 @@ The RabbitMQ host is configured via `Communication:EventBus:HostName`; in Docker
 - Dapper and `System.Data.SqlClient` for SQL Server.
 - Refit for the HTTP calls to `ms.attendances.api` and `ms.users.api`.
 - RabbitMQ.Client via `ms.communications/ms.rabbitmq`.
+- `Steeltoe.Configuration.ConfigServer` reads configuration from the external config server at startup (`failFast=false`; falls back to local `appsettings.json` if unavailable).
 - Swashbuckle for Swagger.
 
 Package versions are managed centrally via `Directory.Packages.props` at the repository root (NuGet Central Package Management).
+
+### External config server
+
+`ms.employees` registers as `ms-employees` and reads non-secret settings (JWT authority, RabbitMQ host, external API URLs) from `ms.config.server`. The SQL Server connection string (which contains the SA password) is never stored in the config repo — it remains in the `ConnectionStrings:EmployeeDB` env var. See [`ms.config/README.md`](../ms.config/README.md).
 
 ## Tests
 

@@ -115,9 +115,14 @@ The service fails at startup if `Anthropic:ApiKey` is missing.
 - MediatR and JWT Bearer.
 - Refit (+ `Refit.HttpClientFactory`, `Refit.Reflection`) for the calls to the other services.
 - `Anthropic` (official Anthropic C# SDK) in the infrastructure project.
+- `Steeltoe.Configuration.ConfigServer` reads configuration from the external config server at startup (`failFast=false`; falls back to local `appsettings.json` if unavailable).
 - Swashbuckle for Swagger.
 
 Package versions are managed centrally via `Directory.Packages.props` at the repository root (NuGet Central Package Management).
+
+### External config server
+
+`ms.assistant` registers as `ms-assistant` and reads non-secret settings (JWT authority, external API URLs, Anthropic model/effort/tokens) from `ms.config.server`. The `Anthropic:ApiKey` is never stored in the config repo — it remains in the `ANTHROPIC_API_KEY` env var. See [`ms.config/README.md`](../ms.config/README.md).
 
 ## Tests
 

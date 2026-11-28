@@ -135,10 +135,15 @@ Everyone signs in again once, because tokens signed with the old shared key are 
 - AutoMapper for mappings.
 - JWT Bearer and `System.IdentityModel.Tokens.Jwt` for issuing and validating tokens.
 - `CassandraCSharpDriver` and `Cassandra.Mapping` for persistence.
+- `Steeltoe.Configuration.ConfigServer` reads configuration from the external config server at startup (`failFast=false`; falls back to local `appsettings.json` if unavailable).
 - Swashbuckle for Swagger.
 - `ms.users.application`, `ms.users.infraestructure`, and `ms.users.domain`.
 
 Package versions are managed centrally via `Directory.Packages.props` at the repository root (NuGet Central Package Management).
+
+### External config server
+
+`ms.users` reads its non-secret settings (Cassandra hostname, port, keyspace; JWT issuer; session TTLs) from `ms.config.server` (Spring Cloud Config, port `8888`) using the Steeltoe client. The service registers as `ms-users` (`spring:application:name`). Active profile: `dev` in dev/compose, overridden per environment via `spring:cloud:config:env`. Secrets (`Authentication:JWT:PrivateKeyPath`, passwords) are never stored in the config repo — they remain in environment variables or the `users_keys` volume. See [`ms.config/README.md`](../ms.config/README.md).
 
 ## Tests
 

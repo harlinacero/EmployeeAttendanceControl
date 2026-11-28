@@ -43,6 +43,22 @@ services:
       SA_PASSWORD: ".123Pass456."
       ACCEPT_EULA: "Y"
 
+  ms.config.server:
+    container_name: ms.config.server
+    restart: always
+    volumes:
+      - ./ms.config/config-repo:/config
+    environment:
+      - SPRING_PROFILES_ACTIVE=native
+      - "SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS=file:/config,file:/config/{profile}"
+    ports:
+      - "8888:8888"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8888/actuator/health 2>/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
   ms.employees.api:
     container_name: ms.employees.api
     environment:
@@ -53,9 +69,13 @@ services:
       - "Communication:External:AttendanceApiUrl=http://ms.attendances.api:80"
       - "Communication:External:UsersApiUrl=http://ms.users.api:80"
       - "Authentication:JWT:Authority=http://ms.users.api:80"
+      - "spring:cloud:config:uri=http://ms.config.server:8888"
+      - "spring:cloud:config:env=dev"
     ports:
       - "9010:80"
     depends_on:
+      ms.config.server:
+        condition: service_healthy
       ms.sql.employees.db:
         condition: service_started
       ms.rabbitmq.bus:
@@ -74,11 +94,15 @@ services:
       - "DatabaseSettings:Hostname=ms.cassandra.db"
       # The signing key is generated here on first start and kept in the users_keys volume. Only ms.users can read it
       - "Authentication:JWT:PrivateKeyPath=/keys/jwt-signing.pem"
+      - "spring:cloud:config:uri=http://ms.config.server:8888"
+      - "spring:cloud:config:env=dev"
     volumes:
       - users_keys:/keys
     ports:
       - "9009:80"
     depends_on:
+      ms.config.server:
+        condition: service_healthy
       ms.cassandra.db:
         condition: service_healthy
 
@@ -92,9 +116,13 @@ services:
       - "ConnectionStrings:AttendanceCollection=Attendances"
       - "Communication:EventBus:HostName=ms.rabbitmq.bus"
       - "Authentication:JWT:Authority=http://ms.users.api:80"
+      - "spring:cloud:config:uri=http://ms.config.server:8888"
+      - "spring:cloud:config:env=dev"
     ports:
       - "9020:80"
     depends_on:
+      ms.config.server:
+        condition: service_healthy
       ms.mongo.attendances.db:
         condition: service_started
       ms.rabbitmq.bus:
@@ -109,9 +137,13 @@ services:
       - "Communication:External:EmployeeApiUrl=http://ms.employees.api:80"
       - "Anthropic:ApiKey=${ANTHROPIC_API_KEY}"
       - "Authentication:JWT:Authority=http://ms.users.api:80"
+      - "spring:cloud:config:uri=http://ms.config.server:8888"
+      - "spring:cloud:config:env=dev"
     ports:
       - "9030:80"
     depends_on:
+      ms.config.server:
+        condition: service_healthy
       ms.attendances.api:
         condition: service_started
       ms.employees.api:
@@ -123,9 +155,13 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=80
       - "Authentication:JWT:Authority=http://ms.users.api:80"
+      - "spring:cloud:config:uri=http://ms.config.server:8888"
+      - "spring:cloud:config:env=dev"
     ports:
       - "9000:80"
     depends_on:
+      ms.config.server:
+        condition: service_healthy
       ms.users.api:
         condition: service_started
       ms.employees.api:

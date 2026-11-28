@@ -10,11 +10,14 @@ using ms.users.infraestructure.Data;
 using ms.users.infraestructure.Extensions;
 using ms.users.infraestructure.Mappings;
 using ms.users.infraestructure.Repositories;
+using Steeltoe.Configuration.ConfigServer;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 [assembly: ExcludeFromCodeCoverage]
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddConfigServer();
 
 // Add services to the container.
 

@@ -23,6 +23,36 @@ config-repo/
 The server resolves `{profile}` in `searchLocations` at request time, so each service fetches
 the matching folder for its active environment.
 
+## How a service fetches its configuration
+
+At startup, each .NET service calls:
+
+```
+GET http://ms.config.server:8888/{spring.application.name}/{spring.cloud.config.env}
+```
+
+For example, `ms-users` on `dev` hits `GET /ms-users/dev`. The server responds with the
+merged result of two files, in this order (later entries win):
+
+1. `config-repo/application.yml` — shared defaults for all services
+2. `config-repo/dev/ms-users.yml` — settings specific to this service and environment
+
+Steeltoe injects the merged values into the .NET `IConfiguration` pipeline before the rest of the
+bootstrap runs, so `IOptions<T>` bindings, `DbContext`, and middleware all see the final values.
+
+## Configuration priority
+
+From lowest to highest (each level overrides the one above):
+
+| Priority | Source | Examples |
+| -------- | ------ | ------- |
+| 1 (lowest) | `config-repo/application.yml` | `Logging:LogLevel` |
+| 2 | `config-repo/{env}/{service}.yml` | `DatabaseSettings:Hostname`, `Authentication:JWT:Issuer` |
+| 3 | `appsettings.json` (local fallback) | Used when the config server is unreachable (`failFast=false`) |
+| 4 (highest) | Environment variables in `docker-compose.override.yml` | Secrets and runtime wiring: connection strings, `PrivateKeyPath`, `JWT:Authority` |
+
+Secrets and credentials are **never** in the config repo. They live only at priority 4.
+
 ## Rules
 
 - **Never** store passwords, API keys or private keys in any YAML file.

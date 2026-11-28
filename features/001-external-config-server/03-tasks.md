@@ -85,7 +85,7 @@ No unit tests exist for compose changes; these are verified manually by running 
 
 - [x] **T-23** Run test suite: `dotnet test EmployeeAttendanceControl.sln` — all existing tests pass, new `ConfigServerBootstrapTests` and `ConfigFilesTests` pass
 
-- [ ] **T-24** Manual stack verification: `docker compose up -d --build`
+- [x] **T-24** Manual stack verification: `docker compose up -d --build`
   - `ms.config.server` reaches healthy state
   - Each service log shows no Steeltoe config error (AC-01: values from `dev/ms-*.yml` are applied)
   - Stop `ms.config.server` container, restart one service → log shows WARNING about config server unavailability, service continues (AC-02)

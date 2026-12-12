@@ -17,6 +17,9 @@ services:
       context: .
       dockerfile: sqlserver/Dockerfile
 
+  ms.config.server:
+    image: hyness/spring-cloud-config-server
+
   ms.employees.api:
     image: ${DOCKER_REGISTRY-}msemployeesapi
     build:

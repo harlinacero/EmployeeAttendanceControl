@@ -1,8 +1,11 @@
 using ms.employees.api.Extensions;
 using ms.employees.application.Extensions;
 using ms.employees.infraestucture.Extensions;
+using Steeltoe.Configuration.ConfigServer;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddConfigServer();
 
 // Add services to the container.
 

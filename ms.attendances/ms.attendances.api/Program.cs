@@ -14,10 +14,13 @@ using ms.attendances.infraestucture.Mappers;
 using ms.attendances.infraestucture.Repositories;
 using ms.rabbitmq.Consumers;
 using ms.rabbitmq.Middlewares;
+using Steeltoe.Configuration.ConfigServer;
 using System.Reflection;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddConfigServer();
 
 // Add services to the container.
 

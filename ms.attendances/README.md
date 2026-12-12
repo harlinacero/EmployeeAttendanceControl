@@ -82,9 +82,14 @@ All attendance endpoints require a valid JWT issued by `ms.users`. The service o
 - JWT Bearer to protect the endpoints.
 - MongoDB.Driver for persistence.
 - RabbitMQ.Client via `ms.communications/ms.rabbitmq`.
+- `Steeltoe.Configuration.ConfigServer` reads configuration from the external config server at startup (`failFast=false`; falls back to local `appsettings.json` if unavailable).
 - Swashbuckle for Swagger.
 
 Package versions are managed centrally via `Directory.Packages.props` at the repository root (NuGet Central Package Management).
+
+### External config server
+
+`ms.attendances` registers as `ms-attendances` and reads non-secret settings (JWT authority, MongoDB connection strings, RabbitMQ host) from `ms.config.server`. See [`ms.config/README.md`](../ms.config/README.md).
 
 ## Tests
 

@@ -1,0 +1,11 @@
+# TODO: replace placeholder hostnames when migrating to external git repo
+Authentication:
+  JWT:
+    Authority: http://ms-users-preprod.internal
+ConnectionStrings:
+  MongoDB: mongodb://mongo-preprod.internal:27017
+  AttendanceDB: DbHistoricalAttendance
+  AttendanceCollection: Attendances
+Communication:
+  EventBus:
+    HostName: rabbitmq-preprod.internal

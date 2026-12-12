@@ -31,6 +31,11 @@
 		<PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
 	</ItemGroup>
 
+	<!-- External config server client (all .api projects) -->
+	<ItemGroup>
+		<PackageVersion Include="Steeltoe.Configuration.ConfigServer" Version="4.0.0" />
+	</ItemGroup>
+
 	<!-- API gateway (ms.gateway) -->
 	<ItemGroup>
 		<PackageVersion Include="Ocelot" Version="25.0.2" />

@@ -1,0 +1,15 @@
+# TODO: replace placeholder hostnames when migrating to external git repo
+Authentication:
+  JWT:
+    Authority: http://ms-users-qs.internal
+Communication:
+  External:
+    AttendanceApiUrl: http://ms-attendances-qs.internal
+    EmployeeApiUrl: http://ms-employees-qs.internal
+Assistant:
+  MaxToolRounds: 5
+Anthropic:
+  Model: claude-opus-5-5
+  Effort: low
+  MaxTokens: 4096
+  TimeoutSeconds: 60

@@ -1,0 +1,11 @@
+# TODO: replace placeholder hostnames when migrating to external git repo
+Authentication:
+  JWT:
+    Authority: http://ms-users-qs.internal
+ConnectionStrings:
+  MongoDB: mongodb://mongo-qs.internal:27017
+  AttendanceDB: DbHistoricalAttendance
+  AttendanceCollection: Attendances
+Communication:
+  EventBus:
+    HostName: rabbitmq-qs.internal

@@ -125,6 +125,10 @@ flowchart TB
 		Rabbit[RabbitMQ\nms.rabbitmq.bus]
 	end
 
+	subgraph Config[Configuration]
+		ConfigServer[ms.config.server\nSpring Cloud Config\n:8888]
+	end
+
 	subgraph Data[Persistence]
 		Cassandra[(Cassandra kusers\nuser, user_session, refresh_token)]
 		Keys[(users_keys volume\nRSA private key)]
@@ -149,6 +153,12 @@ flowchart TB
 	Assistant -->|Refit GET with caller token| Attendances
 	Assistant -->|Refit GET with caller token| Employees
 	Assistant -->|Messages API| Claude[(Anthropic API\nClaude)]
+
+	Users -.->|Reads config on start (failFast=false)| ConfigServer
+	Employees -.->|Reads config on start (failFast=false)| ConfigServer
+	Attendances -.->|Reads config on start (failFast=false)| ConfigServer
+	Assistant -.->|Reads config on start (failFast=false)| ConfigServer
+	Gateway -.->|Reads config on start (failFast=false)| ConfigServer
 
 	Users -->|Users, sessions, refresh token hashes| Cassandra
 	Users -->|Signs tokens with| Keys
@@ -295,6 +305,7 @@ The project separates common configuration from local configuration:
 
 - `docker-compose.yml`: base configuration. Defines the images and `Dockerfile`s for the services.
 - `docker-compose.override.yml`: development configuration. Defines local ports, environment variables, data volumes, and dependencies. The broker counts as healthy only once port `5672` accepts connections, and consumers also keep trying until they can subscribe (see [`ms.communications`](ms.communications/README.md)).
+- `ms.config.server` (port `8888`) is the Spring Cloud Config Server; each service reads configuration from it at startup using `Steeltoe.Configuration.ConfigServer`. If the server is unavailable, services log a WARNING and continue with the values in their own `appsettings.json` (`failFast=false`). Config files live in `ms.config/config-repo/` (per-environment subfolders `dev/`, `qs/`, `pre-production/`, `production/`; see [`ms.config/README.md`](ms.config/README.md)). Secrets (passwords, signing keys, API keys) are never stored there — they remain in env vars.
 
 When `docker compose` is run without specifying files, Compose automatically loads `docker-compose.yml` and `docker-compose.override.yml` and merges their configurations.
 

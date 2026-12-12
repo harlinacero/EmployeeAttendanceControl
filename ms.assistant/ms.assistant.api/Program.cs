@@ -1,8 +1,11 @@
 using ms.assistant.api.Extensions;
 using ms.assistant.application.Extensions;
 using ms.assistant.infraestucture.Extensions;
+using Steeltoe.Configuration.ConfigServer;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddConfigServer();
 
 // Add services to the container.
 

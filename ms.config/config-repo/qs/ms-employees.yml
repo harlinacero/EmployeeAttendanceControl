@@ -1,0 +1,10 @@
+# TODO: replace placeholder hostnames when migrating to external git repo
+Authentication:
+  JWT:
+    Authority: http://ms-users-qs.internal
+Communication:
+  EventBus:
+    HostName: rabbitmq-qs.internal
+  External:
+    AttendanceApiUrl: http://ms-attendances-qs.internal
+    UsersApiUrl: http://ms-users-qs.internal

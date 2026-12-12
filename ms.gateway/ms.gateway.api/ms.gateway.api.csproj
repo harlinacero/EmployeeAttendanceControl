@@ -4,6 +4,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
     <PackageReference Include="Ocelot" />
+    <PackageReference Include="Steeltoe.Configuration.ConfigServer" />
   </ItemGroup>
 
   <ItemGroup>
